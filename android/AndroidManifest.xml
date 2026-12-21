@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No INTERNET permission on purpose: this app cannot send anything anywhere. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.scalesync.app" android:versionCode="1" android:versionName="0.1">
+  <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="34"/>
+  <uses-feature android:name="android.hardware.bluetooth_le" android:required="true"/>
+  <uses-feature android:name="android.software.companion_device_setup" android:required="true"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"/>
+  <!-- Sync after a weigh-in while the app is closed. -->
+  <uses-permission android:name="android.permission.REQUEST_OBSERVE_COMPANION_DEVICE_PRESENCE"/>
+  <uses-permission android:name="android.permission.REQUEST_COMPANION_RUN_IN_BACKGROUND"/>
+  <uses-permission android:name="android.permission.REQUEST_COMPANION_START_FOREGROUND_SERVICES_FROM_BACKGROUND"/>
+  <uses-permission android:name="android.permission.health.WRITE_WEIGHT"/>
+  <uses-permission android:name="android.permission.health.WRITE_BODY_FAT"/>
+  <uses-permission android:name="android.permission.health.WRITE_LEAN_BODY_MASS"/>
+  <uses-permission android:name="android.permission.health.WRITE_BODY_WATER_MASS"/>
+  <uses-permission android:name="android.permission.health.WRITE_BONE_MASS"/>
+  <application android:label="@string/app_name" android:icon="@drawable/ic_launcher"
+      android:allowBackup="false" android:theme="@style/AppTheme" android:usesCleartextTraffic="false">
+    <activity android:name=".ui.MainActivity" android:exported="true" android:launchMode="singleTask"
+        android:configChanges="orientation|screenSize|keyboardHidden">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <activity android:name=".ui.PrivacyActivity" android:exported="true" android:label="Privacy"/>
+    <activity-alias android:name="ViewPermissionUsageActivity" android:exported="true"
+        android:targetActivity=".ui.PrivacyActivity"
+        android:permission="android.permission.START_VIEW_PERMISSION_USAGE">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW_PERMISSION_USAGE"/>
+        <category android:name="android.intent.category.HEALTH_PERMISSIONS"/>
+      </intent-filter>
+    </activity-alias>
+    <service android:name=".sync.SyncService" android:exported="false" android:foregroundServiceType="connectedDevice"/>
+    <!-- Waits for the scale to call after a weigh-in. -->
+    <service android:name=".sync.ListenService" android:exported="false" android:foregroundServiceType="connectedDevice"/>
+    <!-- Android calls this when the scale starts talking after a weigh-in. -->
+    <service android:name=".sync.PresenceService" android:exported="true"
+        android:permission="android.permission.BIND_COMPANION_DEVICE_SERVICE">
+      <intent-filter><action android:name="android.companion.CompanionDeviceService"/></intent-filter>
+    </service>
+    <receiver android:name=".sync.ScanReceiver" android:exported="false"/>
+    <receiver android:name=".sync.AnswerReceiver" android:exported="false"/>
+    <receiver android:name=".sync.BootReceiver" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED"/>
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+      </intent-filter>
+    </receiver>
+  </application>
+</manifest>

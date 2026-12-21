@@ -1,0 +1,11 @@
+# Never put these in git: signing key, its password, and the original zips
+*.zip
+*.jks
+*.keystore
+*.pass
+
+# Build output
+build/
+android/build/
+*.apk
+__pycache__/

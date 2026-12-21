@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same look as Better Health: its colors, with the accent of the phone's theme (from the wallpaper). -->
+<resources>
+  <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+    <item name="android:statusBarColor">@color/bg</item>
+    <item name="android:navigationBarColor">@color/bg</item>
+    <item name="android:windowLightStatusBar">false</item>
+    <item name="android:windowLightNavigationBar">false</item>
+    <item name="android:windowBackground">@color/bg</item>
+    <item name="android:colorAccent">@color/accent</item>
+    <item name="android:alertDialogTheme">@style/AppDialog</item>
+  </style>
+  <style name="AppDialog" parent="android:Theme.Material.Dialog.Alert">
+    <item name="android:windowBackground">@drawable/dialog</item>
+    <item name="android:colorAccent">@color/accent</item>
+    <item name="android:textColorPrimary">@color/ink</item>
+    <item name="android:buttonBarButtonStyle">@style/DialogButton</item>
+  </style>
+  <style name="DialogButton" parent="android:Widget.Material.Button.Borderless.Colored">
+    <item name="android:textAllCaps">false</item>
+    <item name="android:textSize">14.5sp</item>
+  </style>
+  <color name="bg">#000000</color>
+  <color name="card">#121212</color>
+  <color name="edge">#1C1C1C</color>
+  <color name="ink">#F2F2F2</color>
+  <color name="mute">#A1A1A1</color>
+  <color name="line">#262626</color>
+  <color name="field">#1C1C1C</color>
+  <color name="bad">#FF7A8F</color>
+  <color name="accent">@android:color/system_accent1_200</color>
+  <color name="on_accent">@android:color/system_accent1_800</color>
+</resources>

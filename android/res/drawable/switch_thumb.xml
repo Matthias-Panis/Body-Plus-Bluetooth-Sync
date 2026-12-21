@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A round handle that grows when on. Layers, not insets: Switch shrinks its track by the insets of its handle. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:state_checked="true"><layer-list>
+    <item android:right="4dp" android:top="4dp" android:bottom="4dp"><shape android:shape="oval"><size android:width="24dp" android:height="24dp"/><solid android:color="@color/on_accent"/></shape></item>
+  </layer-list></item>
+  <item><layer-list>
+    <item android:left="6dp" android:right="6dp" android:top="8dp" android:bottom="8dp"><shape android:shape="oval"><size android:width="16dp" android:height="16dp"/><solid android:color="@color/mute"/></shape></item>
+  </layer-list></item>
+</selector>
