@@ -3,6 +3,10 @@
 Reads a Withings Body+ (WBS05, firmware 1651) over Bluetooth and writes weigh-ins to Health Connect.
 Android 14 or newer. No internet permission, so it cannot send data anywhere.
 
+> **Before you tap Switch:** it replaces the key and the user profiles on your scale and turns its Wi-Fi off, so the Withings app no longer
+> gets your weigh-ins. To undo it, set the scale up again in the Withings app. This has only been tried on one Body+ (WBS05, firmware 1651),
+> so with another scale or firmware it may not work. Use it at your own risk.
+
 **Status: first version. Test, Switch and syncing a weigh-in worked on a real phone and scale.** The protocol code is tested against a
 simulated scale that follows the documented protocol (`test/`).
 
@@ -33,3 +37,7 @@ Tests: `sh test/run-tests.sh` (set `OPENWITHINGS` to a clone of totruok/openwith
 
 Protocol: [openwithings](https://github.com/totruok/openwithings) (MIT). Profile format:
 [YourOwnWeigh](https://github.com/TomAnthony/YourOwnWeigh) (MIT). Not affiliated with Withings.
+
+## License
+
+[MIT](LICENSE)
