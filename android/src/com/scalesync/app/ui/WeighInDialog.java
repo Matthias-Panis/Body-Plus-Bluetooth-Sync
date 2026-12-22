@@ -2,7 +2,6 @@ package com.scalesync.app.ui;
 
 import com.scalesync.app.weighins.Entry;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 
@@ -15,8 +14,8 @@ final class WeighInDialog {
 
     private WeighInDialog() { }
 
-    static void show(Activity activity, Entry e, final Actions actions) {
-        AlertDialog.Builder b = new AlertDialog.Builder(activity).setTitle(e.summary()).setMessage(Ui.when(e.time) + "\n\n" + about(e))
+    static void show(Ui ui, Entry e, final Actions actions) {
+        AlertDialog.Builder b = new AlertDialog.Builder(ui.activity).setTitle(e.summary()).setMessage(Ui.when(e.time) + "\n\n" + about(e))
                 .setNegativeButton("Cancel", null)
                 .setNeutralButton("Delete", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int which) { actions.delete(); }
@@ -24,7 +23,7 @@ final class WeighInDialog {
         if (!e.counts()) b.setPositiveButton(e.asksYou() ? "Yes, add it" : "Add", new DialogInterface.OnClickListener() {
             @Override public void onClick(DialogInterface d, int which) { actions.add(); }
         });
-        b.show();
+        ui.show(b.create());
     }
 
     private static String about(Entry e) {

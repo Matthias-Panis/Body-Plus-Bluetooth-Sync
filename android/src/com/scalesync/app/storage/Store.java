@@ -32,6 +32,9 @@ public final class Store {
     /** Listen for the scale while the app is closed too. Off until you turn it on: it needs a lasting notification. */
     public boolean background() { return p.getBoolean("background", false); }
     public void setBackground(boolean b) { p.edit().putBoolean("background", b).commit(); }
+    /** The color you picked for the app, from 1. 0: none yet, the theme's own. */
+    public int color() { return p.getInt("color", 0); }
+    public void setColor(int n) { p.edit().putInt("color", n).apply(); }
     public String status() { return p.getString("status", ""); }
     public boolean statusBad() { return p.getBoolean("statusBad", false); }
     public void setStatus(String s, boolean bad) { p.edit().putString("status", s).putBoolean("statusBad", bad).apply(); }
@@ -83,7 +86,7 @@ public final class Store {
     // ---------------------------------------------------------------- backup
 
     private static final String[] TEXTS = {"mac", "key", "initials"}, FLAGS = {"switched", "tested", "background"},
-            WHOLE = {"birthYear", "sex"}, LONGS = {"userId", "weightAt"}, DECIMALS = {"height", "weight"};
+            WHOLE = {"birthYear", "sex", "color"}, LONGS = {"userId", "weightAt"}, DECIMALS = {"height", "weight"};
 
     JSONObject toBackup() throws JSONException {
         JSONObject o = new JSONObject();

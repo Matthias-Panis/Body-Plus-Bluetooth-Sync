@@ -8,18 +8,23 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
-/** Which build this is. The build script sets versionCode to the time of the build, in minutes since 1970. */
+/**
+ * Which build this is. The build script sets versionCode to the time of the build, in minutes since 1970,
+ * and ends versionName with -preview unless it is an official build.
+ */
 final class AppVersion {
+    private static final String PREVIEW = "-preview";
+
     private AppVersion() { }
 
-    static String preview(Context c) { return text(c).split(" · ")[0]; }
-    static String name(Context c) { String s = text(c); return s.substring(s.lastIndexOf(' ') + 1); }
+    static boolean isPreview(Context c) { return info(c).versionName.endsWith(PREVIEW); }
+    /** Such as 0.1 */
+    static String name(Context c) { return info(c).versionName.replace(PREVIEW, ""); }
+    /** Such as 31/01/2026 12:00 */
+    static String built(Context c) { return new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.ROOT).format(new Date(info(c).getLongVersionCode() * 60000)); }
 
-    static String text(Context c) {
-        try {
-            PackageInfo p = c.getPackageManager().getPackageInfo(c.getPackageName(), 0);
-            String built = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.ROOT).format(new Date(p.getLongVersionCode() * 60000));
-            return "Preview " + built + " · version " + p.versionName;
-        } catch (PackageManager.NameNotFoundException e) { return "Preview ?"; }
+    private static PackageInfo info(Context c) {
+        try { return c.getPackageManager().getPackageInfo(c.getPackageName(), 0); }
+        catch (PackageManager.NameNotFoundException e) { throw new IllegalStateException(e); } // it is this app
     }
 }

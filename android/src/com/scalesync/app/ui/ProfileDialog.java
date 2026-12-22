@@ -42,6 +42,10 @@ final class ProfileDialog {
         female.setId(View.generateViewId());
         male.setText("Male  ");
         female.setText("Female");
+        android.content.res.ColorStateList dots = new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_checked}, {}},
+                new int[]{ui.color(com.scalesync.app.R.color.accent), ui.color(com.scalesync.app.R.color.mute)});
+        male.setButtonTintList(dots);
+        female.setButtonTintList(dots);
         g.addView(male);
         g.addView(female);
         if (has) g.check(now.sex == 1 ? female.getId() : male.getId());
@@ -50,7 +54,7 @@ final class ProfileDialog {
         s.addView(f);
         final AlertDialog d = new AlertDialog.Builder(activity).setTitle("Your details").setView(s)
                 .setNegativeButton("Cancel", null).setPositiveButton("Save", null).create();
-        d.show();
+        ui.show(d);
         d.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 double cm = Ui.read(height), kg = Ui.read(weight);

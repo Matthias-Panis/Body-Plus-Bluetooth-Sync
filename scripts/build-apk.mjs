@@ -4,6 +4,7 @@
 //
 //   node scripts/build-apk.mjs            build android/build/body-plus-bluetooth-sync-<version>.apk
 //   node scripts/build-apk.mjs --install  build, then install on the connected phone (adb)
+//   add --official for a build without the preview label; others are test builds, version <version>-preview
 //
 // SDK: ANDROID_HOME / ANDROID_SDK_ROOT, else ~/tools/android-sdk, ~/Android/Sdk or the default
 // Android Studio location. Signing: android/keystore.jks, made on first build; its password is
@@ -59,7 +60,7 @@ function walk(dir, ext, out = []) {
 }
 
 const manifest = readFileSync(join(android, "AndroidManifest.xml"), "utf8");
-const version = /android:versionName="([^"]+)"/.exec(manifest)[1];
+const version = /android:versionName="([^"]+)"/.exec(manifest)[1] + (process.argv.includes("--official") ? "" : "-preview");
 // The preview number: minutes since 1970, so each build is newer than the last. The app shows it as a date and time.
 const versionCode = Math.floor(Date.now() / 60000);
 const out = join(build, `body-plus-bluetooth-sync-${version}.apk`);

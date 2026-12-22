@@ -25,7 +25,7 @@ final class PasswordDialog {
         final EditText again = isNew ? ui.field(f, "Same password again", "", type) : null;
         final AlertDialog d = new AlertDialog.Builder(activity).setTitle(isNew ? "Save backup" : "Restore backup").setView(f)
                 .setNegativeButton("Cancel", null).setPositiveButton(isNew ? "Next" : "Restore", null).create();
-        d.show();
+        ui.show(d);
         d.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 String p = first.getText().toString();

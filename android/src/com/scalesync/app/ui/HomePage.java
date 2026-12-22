@@ -55,12 +55,14 @@ final class HomePage implements Screen.Page {
         TextView name = ui.text("Body+ Bluetooth Sync", 21, R.color.ink, 700);
         name.setAccessibilityHeading(true);
         t.addView(name);
-        TextView build = ui.text(AppVersion.preview(ui.activity), 11.5f, R.color.mute, 600);
-        build.setPadding(ui.dp(8), ui.dp(2), ui.dp(8), ui.dp(2));
-        build.setBackground(ui.round(ui.color(R.color.field), 8));
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2);
-        p.topMargin = ui.dp(4);
-        t.addView(build, p);
+        if (AppVersion.isPreview(ui.activity)) {
+            TextView build = ui.text("Preview " + AppVersion.built(ui.activity), 11.5f, R.color.mute, 600);
+            build.setPadding(ui.dp(8), ui.dp(2), ui.dp(8), ui.dp(2));
+            build.setBackground(ui.round(ui.color(R.color.field), 8));
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2);
+            p.topMargin = ui.dp(4);
+            t.addView(build, p);
+        }
         h.addView(t, Ui.fill());
         if (store.switched()) {
             ImageView sync = ui.roundButton(R.drawable.ic_sync, busy ? "Busy with the scale" : "Sync now", false, new Runnable() { @Override public void run() { screen.sync(); } });

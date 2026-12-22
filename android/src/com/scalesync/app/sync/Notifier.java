@@ -17,6 +17,8 @@ import java.util.List;
 /** Tells you what a sync brought. Each kind can be turned off in Android's settings for the app. */
 final class Notifier {
     private static final int RESULT = 10, PROBLEM = 11, ASK = 12;
+    /** Plays a sound, or vibrates. The first one, "result", was silent, and Android does not let an app make a channel louder. */
+    private static final String ARRIVED = "arrived";
 
     private Notifier() { }
 
@@ -24,13 +26,14 @@ final class Notifier {
     static void synced(Context c, List<Entry> fresh, String healthProblem) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         nm.cancel(PROBLEM);
+        nm.deleteNotificationChannel("result");
         Entry yours = null, unsure = null;
         for (Entry e : fresh) {
             if (e.counts() && (yours == null || e.time > yours.time)) yours = e;
             if (e.asksYou() && (unsure == null || Rules.better(e, unsure))) unsure = e;
         }
-        if (yours != null) show(c, RESULT, "result", "New weigh-ins", NotificationManager.IMPORTANCE_LOW,
-                builder(c, "result", yours.summary(), healthProblem == null ? "In Health Connect" : healthProblem));
+        if (yours != null) show(c, RESULT, ARRIVED, "New weigh-ins", NotificationManager.IMPORTANCE_DEFAULT,
+                builder(c, ARRIVED, yours.summary(), healthProblem == null ? "In Health Connect" : healthProblem));
         else if (healthProblem != null) problem(c, healthProblem);
         if (unsure != null) ask(c, unsure);
     }
@@ -67,7 +70,9 @@ final class Notifier {
 
     private static void show(Context c, int id, String channel, String name, int importance, Notification.Builder b) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
-        nm.createNotificationChannel(new NotificationChannel(channel, name, importance));
+        NotificationChannel ch = new NotificationChannel(channel, name, importance);
+        ch.enableVibration(true); // for a phone on vibrate
+        nm.createNotificationChannel(ch);
         nm.notify(id, b.build());
     }
 }

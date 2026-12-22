@@ -22,7 +22,8 @@ final class SettingsPage implements Screen.Page {
         if (store.switched()) rows.menu(c, R.drawable.ic_scale, "Scale", store.background() ? "Syncs in the background" : "Syncs while the app is open", false, go(Screen.SCALE));
         rows.menu(c, R.drawable.ic_heart, "Health Connect", HealthPage.status(ui.activity), !HealthWriter.may(ui.activity, HealthWriter.WEIGHT), go(Screen.HEALTH));
         rows.menu(c, R.drawable.ic_user, "Your details", details(), false, new Runnable() { @Override public void run() { screen.editProfile(); } });
-        rows.menu(c, R.drawable.ic_bell, "Notifications", "Which ones you get", false, new Runnable() { @Override public void run() { screen.notifications(); } });
+        rows.menu(c, R.drawable.ic_bell, "Notifications", "Which ones you get, and their sound", false, new Runnable() { @Override public void run() { screen.notifications(); } });
+        rows.menu(c, R.drawable.ic_palette, "Color", "From your phone's palette", false, go(Screen.COLOR));
         rows.menu(c, R.drawable.ic_backup, "Backup", store.switched() ? "Save or restore" : "Restore", false, go(Screen.BACKUP));
         c = ui.card(page, 6, 6);
         rows.menu(c, R.drawable.ic_share, "Share log", "For when something does not work. Has no keys", false, new Runnable() { @Override public void run() { screen.shareLog(); } });

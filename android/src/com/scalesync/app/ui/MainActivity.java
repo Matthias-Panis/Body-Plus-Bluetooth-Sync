@@ -35,10 +35,10 @@ public class MainActivity extends Activity implements Screen {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         store = new Store(this);
-        ui = new Ui(this);
+        ui = new Ui(this, store);
         Rows rows = new Rows(ui);
         backup = new BackupPage(ui, rows, store, this, REQ_SAVE, REQ_OPEN);
-        pages = new Page[]{new HomePage(ui, rows, store, this), new SettingsPage(ui, rows, store, this), new ScalePage(ui, rows, store, this), new HealthPage(ui, rows, this), backup};
+        pages = new Page[]{new HomePage(ui, rows, store, this), new SettingsPage(ui, rows, store, this), new ScalePage(ui, rows, store, this), new HealthPage(ui, rows, this), backup, new ColorPage(ui, rows, this)};
         if (state != null) now = state.getInt("page", HOME);
         scroll = new ScrollView(this);
         scroll.setVerticalScrollBarEnabled(false);
@@ -62,6 +62,7 @@ public class MainActivity extends Activity implements Screen {
         Sync.setListener(new Runnable() { @Override public void run() { draw(); } });
         ScaleWatcher.appOpen(this, true);
         Edits.updateHealth(this);
+        ui.palette.refresh();
         draw();
     }
 
@@ -128,13 +129,13 @@ public class MainActivity extends Activity implements Screen {
     }
 
     private void confirmSwitch() {
-        new AlertDialog.Builder(this).setTitle("Switch the scale to this app?")
+        ui.show(new AlertDialog.Builder(this).setTitle("Switch the scale to this app?")
                 .setMessage("The Withings app will no longer get weigh-ins, and other people's profiles on the scale are replaced by yours. "
                         + "To undo this, set the scale up again in the Withings app.\n\nHold the button under the scale until it shows Start app, then tap Switch.")
                 .setNegativeButton("Cancel", null)
                 .setPositiveButton("Switch", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int b) { Sync.byHand(MainActivity.this, Conversation.Mode.SWITCH); }
-                }).show();
+                }).create());
     }
 
     /** Android's own screen, with a switch for each kind. */
@@ -144,7 +145,7 @@ public class MainActivity extends Activity implements Screen {
 
     @Override public void shareLog() {
         Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,
-                "Body+ Bluetooth Sync, " + AppVersion.text(this) + ", Android " + android.os.Build.VERSION.RELEASE + ", " + android.os.Build.MODEL + "\n" + store.logText());
+                "Body+ Bluetooth Sync, " + (AppVersion.isPreview(this) ? "preview" : "version") + " " + AppVersion.name(this) + ", built " + AppVersion.built(this) + ", Android " + android.os.Build.VERSION.RELEASE + ", " + android.os.Build.MODEL + "\n" + store.logText());
         startActivity(Intent.createChooser(i, "Share log"));
     }
 }

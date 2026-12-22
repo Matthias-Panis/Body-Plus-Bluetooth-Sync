@@ -1,9 +1,10 @@
 {
   "name": "body-plus-bluetooth-sync",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "private": true,
   "description": "Withings Body+ (WBS05) to Health Connect over Bluetooth, without the cloud.",
   "type": "module",
   "engines": { "node": ">=22.13" },
-  "scripts": { "apk": "node scripts/build-apk.mjs", "install-apk": "node scripts/build-apk.mjs --install" }
+  "scripts": { "apk": "node scripts/build-apk.mjs", "install-apk": "node scripts/build-apk.mjs --install",
+    "release": "node scripts/build-apk.mjs --official", "install-release": "node scripts/build-apk.mjs --official --install" }
 }

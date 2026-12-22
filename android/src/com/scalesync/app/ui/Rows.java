@@ -2,6 +2,9 @@ package com.scalesync.app.ui;
 
 import com.scalesync.app.R;
 
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.view.View;
 import android.widget.CompoundButton;
 import android.widget.LinearLayout;
@@ -59,8 +62,13 @@ final class Rows {
         t.setPadding(0, 0, ui.dp(14), 0);
         r.addView(t, Ui.fill());
         final Switch s = new Switch(ui.activity);
-        s.setTrackDrawable(ui.activity.getDrawable(R.drawable.switch_track));
-        s.setThumbDrawable(ui.activity.getDrawable(R.drawable.switch_thumb));
+        // The first state of both is "on".
+        StateListDrawable track = (StateListDrawable) ui.activity.getDrawable(R.drawable.switch_track).mutate();
+        ((GradientDrawable) track.getStateDrawable(0)).setColor(ui.color(R.color.accent));
+        StateListDrawable thumb = (StateListDrawable) ui.activity.getDrawable(R.drawable.switch_thumb).mutate();
+        ((GradientDrawable) ((LayerDrawable) thumb.getStateDrawable(0)).getDrawable(0)).setColor(ui.color(R.color.on_accent));
+        s.setTrackDrawable(track);
+        s.setThumbDrawable(thumb);
         s.setSwitchMinWidth(ui.dp(56));
         s.setBackground(null);
         s.setContentDescription(name);

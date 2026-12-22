@@ -86,7 +86,7 @@ final class WeighInCards {
         }
         ui.onTap(r, null, 12, new Runnable() {
             @Override public void run() {
-                WeighInDialog.show(ui.activity, e, new WeighInDialog.Actions() {
+                WeighInDialog.show(ui, e, new WeighInDialog.Actions() {
                     @Override public void add() { Edits.add(ui.activity, e.time); }
                     @Override public void delete() { Edits.delete(ui.activity, e.time); }
                 });

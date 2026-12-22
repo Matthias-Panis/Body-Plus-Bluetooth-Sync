@@ -9,6 +9,8 @@ Bluetooth LE and writes weigh-ins to Health Connect. See README.md for what it d
 
 - `npm run apk`: build and sign `android/build/body-plus-bluetooth-sync-<version>.apk`
 - `npm run install-apk`: build and install over adb
+- `npm run release`, `npm run install-release`: the same for an official build. The others are test builds: version `<version>-preview`, with a
+  preview label on Home
 - `sh test/run-tests.sh`: tests of the protocol and the weigh-in rules, no phone needed (Git Bash on Windows). With `OPENWITHINGS=<clone of github.com/totruok/openwithings>` and python3 it also compares messages with that project.
 
 ## Code (android/src/com/scalesync/app)
@@ -28,8 +30,10 @@ One package per part. Keep it that way: small files with one job, no big ones. E
   notification). `PresenceService`, `ScanReceiver`, `BootReceiver` wake the app after a weigh-in, only with that on. `SyncService` the notification during a sync. `Saver` keeps what a talk brings. `Notifier` and `AnswerReceiver`
   tell you about it and ask "Is this you?". `Edits` your own changes to the list.
 - `ui`: `MainActivity` shows one page at a time: `HomePage` (with `SetupCard` and `WeighInCards`), `SettingsPage`, `ScalePage`, `HealthPage`,
-  `BackupPage`. `Screen` is what pages can ask of it. `ProfileDialog`, `WeighInDialog`, `PasswordDialog`, `ScalePicker`, `AppVersion`.
-  The look follows the Better Health app (github.com/Matthias-Panis/Better-Health-App), with the phone's accent color. `Ui` makes every
+  `BackupPage`, `ColorPage`. `Screen` is what pages can ask of it. `ProfileDialog`, `WeighInDialog`, `PasswordDialog`, `ScalePicker`, `AppVersion`.
+  The look follows the Better Health app (github.com/Matthias-Panis/Better-Health-App), with the phone's accent color or the one picked on `ColorPage`
+  (`Palette`). Ask `ui.color(R.color.accent)` for it, the resource itself is only Android's version: Samsung gives apps duller
+  colors than its own buttons have, so `PhoneColors` reads the real ones from its `wallpapertheme_color` setting. Show dialogs with `ui.show`. `Ui` makes every
   card, text, icon and button, `Rows` the title bar, menu rows, switches and tiles: change the look there and in `res/values*`.
 
 ## Rules
@@ -43,7 +47,7 @@ One package per part. Keep it that way: small files with one job, no big ones. E
 - Always end a conversation with SYNC_OK, or the scale ignores the next connection.
 - Do not call `createBond()`: the scale goes silent when paired before it refuses a request.
 - Keep keys and the scale's secret out of the log. Never commit `android/keystore.jks`, `android/keystore.pass` or the zips they came in.
-- The app shows its build date and time as the preview number: the build script puts it in versionCode. For a new version, raise only versionName in the manifest.
+- Test builds show their build date and time as the preview number, official ones only in the shared log: the build script puts it in versionCode. For a new version, raise only versionName in the manifest.
 
 ## How the scale calls after a weigh-in
 
@@ -54,7 +58,7 @@ this Body+ used the first one, `00000001-E1BA-…`, and the whole talk took 2.4 
 
 ## Status
 
-Version 0.1. Tests pass against a simulated scale. Tried on a Samsung phone (Android 17) and a real Body+:
+Version 0.1-rc1. Tests pass against a simulated scale. Tried on a Samsung phone (Android 17) and a real Body+:
 Test and Switch work. The scale took a new key over its Withings one (key before profile), answered the profile and turned its
 Wi-Fi off. A weigh-in after the switch synced over classic Bluetooth, with body fat, and so did older ones still on the scale.
 Syncing with the phone locked and deleting a weigh-in work too. Not proven: syncing after a restart of the phone or after

@@ -1,8 +1,10 @@
 package com.scalesync.app.ui;
 
 import com.scalesync.app.R;
+import com.scalesync.app.storage.Store;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Typeface;
@@ -26,7 +28,9 @@ final class Ui {
     private static final Typeface FONT = Typeface.create("roboto", Typeface.NORMAL);
     final Activity activity;
 
-    Ui(Activity activity) { this.activity = activity; }
+    final Palette palette;
+
+    Ui(Activity activity, Store store) { this.activity = activity; palette = new Palette(this, store); }
 
     // ---------------------------------------------------------------- numbers
 
@@ -40,8 +44,9 @@ final class Ui {
 
     // ---------------------------------------------------------------- colors and shapes
 
-    int color(int id) { return activity.getColor(id); }
-    private boolean night() { return (activity.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES; }
+    /** The accent is the one you picked. */
+    int color(int id) { return id == R.color.accent ? palette.accent() : id == R.color.on_accent ? palette.onAccent() : activity.getColor(id); }
+    boolean night() { return (activity.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES; }
     /** The accent, thinned: behind icons and quiet buttons. */
     int soft() { return color(R.color.accent) & 0xFFFFFF | (night() ? 36 : 26) << 24; }
 
@@ -150,6 +155,14 @@ final class Ui {
         return b;
     }
 
+    /** Shows it with its buttons in the accent: its theme only knows Android's own. */
+    AlertDialog show(AlertDialog d) {
+        d.show();
+        for (int b : new int[]{AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEGATIVE, AlertDialog.BUTTON_NEUTRAL})
+            if (d.getButton(b) != null) d.getButton(b).setTextColor(color(R.color.accent));
+        return d;
+    }
+
     EditText field(LinearLayout f, String label, String value, int type) {
         f.addView(note(label));
         EditText e = new EditText(activity);
@@ -161,6 +174,9 @@ final class Ui {
         e.setBackground(round(color(R.color.field), 12));
         e.setPadding(dp(12), dp(10), dp(12), dp(10));
         e.setContentDescription(label);
+        e.setHighlightColor(soft());
+        Drawable cursor = e.getTextCursorDrawable();
+        if (cursor != null) { cursor = cursor.mutate(); cursor.setTint(color(R.color.accent)); e.setTextCursorDrawable(cursor); }
         f.addView(e, new LinearLayout.LayoutParams(-1, dp(46)));
         return e;
     }
